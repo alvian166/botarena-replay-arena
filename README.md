@@ -1,5 +1,9 @@
 # BotArena — a replayable duel arena for autonomous bots
 
+[![make.fun · u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/alvian166/botarena-replay-arena/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/alvian166/botarena-replay-arena/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+
 Two bot strategies bid on delivery orders in sealed-bid duels. Watch a duel
 live, replay any loss order by order to see exactly why each bid won or lost,
 run a round-robin leaderboard, and compare two versions of your own bot on
@@ -141,18 +145,14 @@ reload.
 
 ## Build / dossier
 
-`main.ts` (Node 22, no dependencies) writes `game/`, `screenshots/` and
-`dossier.json` to `/output`:
+`main.ts` (Node 22, standard library only) copies `game/` and
+`screenshots/` to `/output` and writes `dossier.json` there with the
+vendored make.fun library in `vendor/makefun-game.ts`:
 
 ```sh
-node main.ts            # writes to /output (falls back to ./output)
-OUTPUT_DIR=./out node main.ts
+node main.ts                              # writes to /output
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
-
-`main.ts` is self-contained (the app and screenshots are embedded as a
-fallback) and prefers the sibling `game/` + `screenshots/` files when present.
-After changing the app or screenshots, regenerate it with
-`node scripts/embed.mjs`.
 
 ## Screenshots
 
